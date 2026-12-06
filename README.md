@@ -43,13 +43,19 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
    - Consulta las ventanas abiertas mediante `wmctrl -lx` filtrando por `wm_class`.
    - Compara contra la ventana activa actual (`xdotool getactivewindow`): si ya está enfocada la minimiza (`xdotool windowminimize`), si existe en segundo plano la enfoca, y si no existe lanza la aplicación correspondiente.
 
+   ![Demostración focus-or-launch](docs/media/focus_or_launch.gif)
+
 2. **`open-interactive-term/` — Lanzador de terminal interactiva**
    - Abre `xfce4-terminal` (`--disable-server`, `--geometry=85x20`) con un comando pre-rellenado editable antes de ejecutar (`read -e -i`).
    - Mantiene la terminal abierta al finalizar (`read`) hasta que el usuario presione Enter y trae la ventana al frente con `wmctrl -R`.
 
+   ![Captura real open-interactive-term](docs/media/open_interactive_term.png)
+
 3. **`volume-sound/` — Retroalimentación sonora al cambiar volumen**
    - Escucha eventos de cambio de volumen y reproduce el sonido del sistema (`/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga`).
    - Utiliza FFI directo a `libX11` (`XOpenDisplay`, `XQueryPointer`) para comprobar si el botón izquierdo del ratón sigue presionado (`BUTTON1_MASK`) y evitar reproducir el sonido repetidamente mientras se arrastra el deslizador.
+
+   ![Demostración volume-sound](docs/media/volume_sound.gif)
 
 ---
 
@@ -58,6 +64,8 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 4. **`opencode-gui/` — Interfaz web estilo Antigravity para OpenCode**
    - Servidor backend en **Node.js** (`server.js`) con **Express** y **WebSockets (`ws`)** escuchando por defecto en el puerto `3333`, junto con frontend estático en `public/` (`index.html`, `css/`, `js/`, `assets/`) y script de arranque `start.sh`.
    - Carga credenciales desde `opencode auth export` y variables de entorno (`GOOGLE_GENERATIVE_AI_API_KEY`, `GOOGLE_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `XAI_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, etc.).
+
+   ![Captura real opencode-gui](docs/media/opencode_gui.png)
 
 5. **`setup-opencode.sh` — Asistente CLI para proveedores LLM gratuitos**
    - Script interactivo en Bash para autenticar en OpenCode v2 los proveedores gratuitos: **GitHub Copilot** (OAuth), **Google Gemini**, **Groq**, **Cerebras** y **xAI (Grok)** (mediante API key).
@@ -71,6 +79,8 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
    - Configura `/etc/sysctl.d/99-network-performance.conf` con `fq_codel`, `bbr`, `tcp_fastopen = 3`, `tcp_slow_start_after_idle = 0`, `tcp_mtu_probing = 1`, buffers ampliados (`16 MB`) y `tcp_notsent_lowat = 16384`.
    - Ajusta `systemd-resolved` (`/etc/systemd/resolved.conf.d/tuning.conf`) desactivando `LLMNR` y habilitando caché local.
    - Desactiva la gestión de Wi-Fi en `NetworkManager` (`/etc/NetworkManager/conf.d/10-disable-wifi.conf`) para priorizar Ethernet.
+
+   ![Resumen de optimización de red](docs/media/optimize_network.png)
 
 ---
 
@@ -86,6 +96,7 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 ```text
 Sistema/
 ├── .agents/skills/linux-desktop-services/   # Skill de diagnóstico y despliegue
+├── docs/media/                              # Capturas y animaciones GIF del README
 ├── focus-or-launch/                         # Utilidad Rust (XFCE X11)
 ├── open-interactive-term/                   # Lanzador Rust de xfce4-terminal
 ├── opencode-gui/                            # Backend Express/WS + frontend web
