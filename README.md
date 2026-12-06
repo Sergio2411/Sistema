@@ -4,6 +4,41 @@ Repositorio de utilidades de escritorio Linux (entorno dual **XFCE X11 / COSMIC 
 
 ---
 
+## Arquitectura general
+
+```mermaid
+flowchart TB
+    Root["Proyecto Sistema"]
+
+    subgraph Desktop["Entorno Dual de Escritorio (Rust)"]
+        direction LR
+        COSMIC["COSMIC Wayland<br/>wayland-single-window"]
+        XFCE["XFCE X11<br/>focus-or-launch"]
+        Shared["Utilidades Comunes<br/>open-interactive-term<br/>volume-sound (X11 FFI)"]
+    end
+
+    subgraph OpenCode["Ecosistema OpenCode"]
+        GUI["opencode-gui<br/>Express + WebSocket :3333"]
+        Setup["setup-opencode.sh<br/>Copilot, Gemini, Groq, Cerebras, xAI"]
+    end
+
+    subgraph System["Sistema y Red"]
+        Net["optimize_network.sh<br/>BBR + fq_codel + sysctl + resolved"]
+    end
+
+    subgraph Creative["3D y Material Educativo"]
+        Blender["Blender 5.3+<br/>anime_student & realistic_student"]
+        Edu["Educación<br/>Typst / PDF / HTML interactivo"]
+    end
+
+    Root --> Desktop
+    Root --> OpenCode
+    Root --> System
+    Root --> Creative
+```
+
+---
+
 ## Resumen punto por punto de lo realizado
 
 ### 1. Demonios y utilidades de escritorio en Rust
@@ -54,11 +89,19 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 
 8. **`blender_anime_student/` — Personaje estudiante estilo anime**
    - Script procedural `create_character.py` para **Blender 5.3+** (`bpy` / `bmesh`) que construye un personaje con uniforme *sailor fuku*, falda plisada, calcetines blancos, mocasines negros, cabello con flequillo y dos trenzas largas, y bolso escolar.
-   - Incluye la escena `anime_student.blend` y renders de vista frontal (`render_front.png`), trasera (`render_back.png`) y primer plano (`render_closeup.png`).
+   - Incluye la escena `anime_student.blend` y renders de vista frontal, trasera y primer plano:
+
+| Vista frontal | Vista trasera | Primer plano |
+| :---: | :---: | :---: |
+| ![Anime Front](blender_anime_student/render_front.png) | ![Anime Back](blender_anime_student/render_back.png) | ![Anime Closeup](blender_anime_student/render_closeup.png) |
 
 9. **`blender_realistic_student/` — Personaje estudiante realista**
    - Script `create_realistic_character.py` para **Blender 5.3+** basado en **MPFB2 (MakeHuman)** (`HumanService`, `TargetService`, `MaterialService`) con pose anatómica, uniforme *sailor fuku* ajustado mediante *shrinkwrap*, cabello con trenzas, mocasines y bolso escolar.
-   - Incluye la escena `realistic_student.blend` y renders (`render_front.png`, `render_closeup.png`).
+   - Incluye la escena `realistic_student.blend` y sus renders:
+
+| Vista frontal | Primer plano |
+| :---: | :---: |
+| ![Realistic Front](blender_realistic_student/render_front.png) | ![Realistic Closeup](blender_realistic_student/render_closeup.png) |
 
 ---
 
@@ -72,6 +115,10 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 
 12. **Práctica interactiva web (`trinomio_cubo.html`)**
     - Aplicación web autocontenida en HTML/CSS/JS para practicar de forma interactiva el desarrollo del trinomio al cubo.
+
+| Cuadernillo de Repaso (Pág. 1) | Tarea Extra (Pág. 1) |
+| :---: | :---: |
+| ![Cuadernillo Repaso](docs/previews/cuadernillo_repaso_p1.png) | ![Tarea Extra](docs/previews/tarea_extra_p1.png) |
 
 ---
 
@@ -89,6 +136,7 @@ Sistema/
 ├── .agents/skills/linux-desktop-services/   # Skill de diagnóstico y despliegue
 ├── blender_anime_student/                   # Script, .blend y renders (anime)
 ├── blender_realistic_student/               # Script MPFB2, .blend y renders (realista)
+├── docs/previews/                           # Vistas previas PNG de los PDFs
 ├── focus-or-launch/                         # Utilidad Rust (XFCE X11)
 ├── open-interactive-term/                   # Lanzador Rust de xfce4-terminal
 ├── opencode-gui/                            # Backend Express/WS + frontend web
