@@ -10,7 +10,6 @@ Sistema/
 ├── focus-or-launch/         # Rust — foca o lanza aplicaciones (XFCE X11)
 ├── open-interactive-term/   # Rust — abre terminales interactivas
 ├── volume-sound/            # Rust — retroalimentación sonora al cambiar volumen
-├── opencode-gui/            # GUI para OpenCode
 └── (scripts de sistema y configuración)
 ```
 
