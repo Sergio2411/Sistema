@@ -2,11 +2,11 @@
 name: linux-desktop-services
 description: >-
   Skill para diagnosticar, compilar, instalar y depurar los demonios y utilidades
-  de escritorio del proyecto Sistema: xfce-auto-maximize, wayland-single-window,
-  focus-or-launch, open-interactive-term, volume-sound, wacom-watcher,
-  bing-wallpaper, move-to-other-monitor. Activar cuando el usuario reporta fallos
-  en maximizado automático, salto entre monitores, sonido de volumen, mapeo de
-  tableta Wacom, fondo de pantalla, o cualquier servicio de escritorio personalizado.
+  de escritorio del proyecto Sistema: xfce-auto-maximize, focus-or-launch,
+  open-interactive-term, volume-sound, wacom-watcher, bing-wallpaper,
+  move-to-other-monitor. Activar cuando el usuario reporta fallos en maximizado
+  automático, salto entre monitores, sonido de volumen, mapeo de tableta Wacom,
+  fondo de pantalla, o cualquier servicio de escritorio personalizado.
 ---
 
 # Linux Desktop Services — Proyecto Sistema
@@ -19,25 +19,22 @@ y cómo diagnosticarlos, compilarlos e instalarlos.
 | Componente | Binario en `~/.local/bin/` | Fuente | Entorno | Autostart/Servicio |
 |---|---|---|---|---|
 | **Auto-maximizar (XFCE)** | `xfce-auto-maximize` | `../xfce-auto-maximize/` | XFCE X11 | `.desktop` con `OnlyShowIn=XFCE;` |
-| **Single Window (COSMIC)** | `wayland-single-window` | `wayland-single-window/` | COSMIC Wayland | systemd user + `.desktop` con `OnlyShowIn=COSMIC;` |
 | **Focus or Launch** | `focus-or-launch` | `focus-or-launch/` | XFCE X11 | atajos de teclado xfce4 |
-| **Open Interactive Term** | `open-interactive-term` | `open-interactive-term/` | Ambos | atajos de teclado |
-| **Volume Sound** | `volume-sound` | `volume-sound/` | Ambos | systemd user (`volume-sound.service`) |
-| **Wacom Watcher** | `wacom-watcher` | (externo) | Ambos | systemd user (`wacom-watcher.service`) |
-| **Bing Wallpaper** | `bing-wallpaper` | (externo) | Ambos | systemd timer (`bing-wallpaper.timer`) |
+| **Open Interactive Term** | `open-interactive-term` | `open-interactive-term/` | XFCE X11 | atajos de teclado |
+| **Volume Sound** | `volume-sound` | `volume-sound/` | XFCE X11 | systemd user (`volume-sound.service`) |
+| **Wacom Watcher** | `wacom-watcher` | (externo) | XFCE X11 | systemd user (`wacom-watcher.service`) |
+| **Bing Wallpaper** | `bing-wallpaper` | (externo) | XFCE X11 | systemd timer (`bing-wallpaper.timer`) |
 | **Move to Other Monitor** | `move-to-other-monitor` | (compilado) | XFCE X11 | atajos de teclado |
 
-## Entorno dual: XFCE X11 / COSMIC Wayland
+## Entorno de escritorio: XFCE X11
 
-El usuario tiene dos sesiones de escritorio configuradas. Siempre verificar cuál
-está activa antes de diagnosticar:
+Verificar la sesión activa antes de diagnosticar:
 
 ```bash
 echo "DESKTOP=$XDG_CURRENT_DESKTOP SESSION=$XDG_SESSION_TYPE"
 ```
 
-- **XFCE X11**: Usa `xfce-auto-maximize`, `focus-or-launch`, `move-to-other-monitor`, xfwm4
-- **COSMIC Wayland**: Usa `wayland-single-window`, protocolos `zcosmic_toplevel_*`
+- **XFCE X11**: Usa `xfce-auto-maximize`, `focus-or-launch`, `move-to-other-monitor`, `xfwm4`.
 
 ## Layout de monitores
 
@@ -79,10 +76,7 @@ cp target/release/<binario> ~/.local/bin/<binario>
 
 ## Notas importantes
 
-- El `.desktop` de `wayland-single-window` tiene `OnlyShowIn=COSMIC;` y NO debe
-  ejecutarse en XFCE.
-- El `.desktop` de `xfce-auto-maximize` tiene `OnlyShowIn=XFCE;` y NO debe
-  ejecutarse en COSMIC.
+- El `.desktop` de `xfce-auto-maximize` tiene `OnlyShowIn=XFCE;`.
 - `xfce-auto-maximize` usa un archivo lock en `/dev/shm/.xfce_moving_window`
   durante operaciones de drag. Si el demonio crashea durante un drag, ese archivo
   puede quedar huérfano y bloquear futuras re-maximizaciones. Eliminar con
