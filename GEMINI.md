@@ -11,7 +11,7 @@ Sistema/
 ├── open-interactive-term/   # Rust — abre terminales interactivas
 ├── volume-sound/            # Rust — retroalimentación sonora al cambiar volumen
 ├── opencode-gui/            # GUI para OpenCode
-└── (otros scripts y PDFs)
+└── (scripts de sistema y configuración)
 ```
 
 El proyecto hermano `../xfce-auto-maximize/` contiene el maximizador automático

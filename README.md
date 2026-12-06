@@ -1,6 +1,6 @@
 # Proyecto Sistema
 
-Repositorio de utilidades de escritorio Linux (**XFCE X11**), herramientas de automatización, interfaz web para OpenCode, scripts de optimización del sistema y material educativo interactivo.
+Repositorio de utilidades de escritorio Linux (**XFCE X11**), herramientas de automatización, interfaz web para OpenCode y scripts de optimización del sistema.
 
 ---
 
@@ -26,15 +26,9 @@ flowchart TB
         Net["optimize_network.sh<br/>BBR + fq_codel + sysctl + resolved"]
     end
 
-    subgraph Edu["Material Educativo"]
-        Typst["Cuadernillo y Tarea Extra<br/>Typst / PDF / HTML"]
-        Interactive["trinomio_cubo.html<br/>Práctica interactiva"]
-    end
-
     Root --> Desktop
     Root --> OpenCode
     Root --> System
-    Root --> Edu
 ```
 
 ---
@@ -80,27 +74,10 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 
 ---
 
-### 4. Material educativo y fichas matemáticas
+### 4. Documentación y skills de agente
 
-7. **Cuadernillo de repaso (`cuadernillo_repaso_rm.typ`, `Cuadernillo_Repaso_RM_Temas21_22.pdf`, `cuadernillo_repaso_rm_a4.html`)**
-   - Cuadernillo de Razonamiento Matemático (Nivel Primaria, Temas 21 y 22) maquetado en **Typst** (formato A4) con su exportación en **PDF** y versión **HTML**.
-
-8. **Tarea extra (`tarea_extra_rm.typ`, `Tarea_Extra_RM_Temas21_22.pdf`)**
-   - Ficha de trabajo y evaluación extra de Razonamiento Matemático (2 páginas A4) en **Typst** y **PDF**.
-
-9. **Práctica interactiva web (`trinomio_cubo.html`)**
-   - Aplicación web autocontenida en HTML/CSS/JS para practicar de forma interactiva el desarrollo del trinomio al cubo.
-
-| Cuadernillo de Repaso (Pág. 1) | Tarea Extra (Pág. 1) |
-| :---: | :---: |
-| ![Cuadernillo Repaso](docs/previews/cuadernillo_repaso_p1.png) | ![Tarea Extra](docs/previews/tarea_extra_p1.png) |
-
----
-
-### 5. Documentación y skills de agente
-
-10. **`GEMINI.md` y `.agents/skills/linux-desktop-services/SKILL.md`**
-    - Documentación de arquitectura del repositorio, convenciones de compilación/instalación y guía de diagnóstico para los servicios de escritorio en XFCE X11.
+7. **`GEMINI.md` y `.agents/skills/linux-desktop-services/SKILL.md`**
+   - Documentación de arquitectura del repositorio, convenciones de compilación/instalación y guía de diagnóstico para los servicios de escritorio en XFCE X11.
 
 ---
 
@@ -109,17 +86,13 @@ Los binarios están escritos en **Rust** (edición 2021, optimizados en `release
 ```text
 Sistema/
 ├── .agents/skills/linux-desktop-services/   # Skill de diagnóstico y despliegue
-├── docs/previews/                           # Vistas previas PNG de los PDFs
 ├── focus-or-launch/                         # Utilidad Rust (XFCE X11)
 ├── open-interactive-term/                   # Lanzador Rust de xfce4-terminal
 ├── opencode-gui/                            # Backend Express/WS + frontend web
 ├── volume-sound/                            # Demonio Rust de sonido de volumen (X11 FFI)
 ├── GEMINI.md                                # Convenciones del proyecto
 ├── optimize_network.sh                      # Optimización de red Linux/Ethernet
-├── setup-opencode.sh                        # Configuración de LLMs gratuitos en OpenCode
-├── cuadernillo_repaso_rm.typ / .html / .pdf # Cuadernillo Razonamiento Matemático
-├── tarea_extra_rm.typ / .pdf                # Ficha de evaluación extra
-└── trinomio_cubo.html                       # Práctica interactiva de trinomio al cubo
+└── setup-opencode.sh                        # Configuración de LLMs gratuitos en OpenCode
 ```
 
 ---
