@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadernillo de Repaso - Razonamiento Matemático (Temas 21 y 22)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: #2d3748;
+    background-color: #f7fafc;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .no-print-bar {
+    background: #2b6cb0;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .print-btn {
+    background: #38a169;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: 0.2s;
+  }
+  .print-btn:hover {
+    background: #2f855a;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 12mm 14mm;
+    margin: 15px auto;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  @media print {
+    body {
+      background: white;
+    }
+    .no-print-bar {
+      display: none !important;
+    }
+    .page {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+
+  /* Header Card */
+  .header-card {
+    border: 2px solid #2b6cb0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    background: #ebf8ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-card .title-group h1 {
+    margin: 0;
+    font-size: 15pt;
+    color: #2b6cb0;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .header-card .title-group h2 {
+    margin: 2px 0 0 0;
+    font-size: 10pt;
+    color: #4a5568;
+    font-weight: 600;
+  }
+  .student-info {
+    font-size: 9.5pt;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    border-left: 2px dashed #90cdf4;
+    padding-left: 14px;
+  }
+  .info-field {
+    display: flex;
+    align-items: flex-end;
+  }
+  .info-field strong {
+    margin-right: 4px;
+    color: #2d3748;
+  }
+  .info-line {
+    border-bottom: 1px dotted #4a5568;
+    flex-grow: 1;
+    min-width: 90px;
+    height: 14px;
+  }
+
+  /* Topic Banner */
+  .topic-banner {
+    background: linear-gradient(90deg, #3182ce, #63b3ed);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12pt;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge-time {
+    background: rgba(255,255,255,0.25);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+
+  /* Theory Fillable Box */
+  .theory-box {
+    border: 1.5px solid #bee3f8;
+    background: #f7fafc;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-size: 9.5pt;
+  }
+  .theory-title {
+    font-weight: bold;
+    color: #2b6cb0;
+    margin-bottom: 4px;
+    font-size: 10pt;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .theory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .theory-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    border-radius: 4px;
+  }
+  .fill-line {
+    display: inline-block;
+    border-bottom: 1.5px solid #4a5568;
+    min-width: 70px;
+    text-align: center;
+    font-weight: 600;
+    color: #2b6cb0;
+  }
+
+  /* Exercise Twin Cards */
+  .pair-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .exercise-card {
+    border: 1.5px solid #cbd5e0;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .exercise-card.model {
+    border-color: #3182ce;
+    background: #fcfdff;
+  }
+  .exercise-card.mirror {
+    border-color: #dd6b20;
+    background: #fffaf0;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .badge-model {
+    background: #3182ce;
+    color: white;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-mirror {
+    background: #dd6b20;
+    color: white;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .ex-number {
+    font-weight: 800;
+    font-size: 9.5pt;
+    color: #2d3748;
+  }
+  .ex-body {
+    font-size: 9pt;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    min-height: 48px;
+  }
+  .resolution-box {
+    border: 1px dashed #a0aec0;
+    background: #ffffff;
+    border-radius: 4px;
+    min-height: 60px;
+    padding: 4px 6px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .res-placeholder {
+    font-size: 7.5pt;
+    color: #a0aec0;
+    font-style: italic;
+  }
+  .answer-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 8.5pt;
+    font-weight: bold;
+    color: #2d3748;
+    background: #edf2f7;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  .answer-line {
+    display: inline-block;
+    border-bottom: 1.5px solid #2d3748;
+    width: 65px;
+    margin-left: 6px;
+  }
+
+  /* Homework Section */
+  .homework-section {
+    border: 2px solid #805ad5;
+    border-radius: 6px;
+    background: #faf5ff;
+    padding: 8px 10px;
+    margin-top: 10px;
+  }
+  .homework-header {
+    background: #805ad5;
+    color: white;
+    font-weight: bold;
+    font-size: 10pt;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .homework-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .homework-item {
+    background: white;
+    border: 1px solid #d6bcfa;
+    border-radius: 5px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hw-num {
+    font-weight: bold;
+    color: #6b46c1;
+    font-size: 8.5pt;
+    margin-bottom: 3px;
+  }
+  .hw-text {
+    font-size: 8.5pt;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    min-height: 42px;
+  }
+  .hw-res {
+    border: 1px dashed #cbd5e0;
+    min-height: 42px;
+    margin-bottom: 4px;
+    border-radius: 3px;
+    padding: 3px;
+    font-size: 7pt;
+    color: #a0aec0;
+  }
+
+  /* Diagrams & Visual Aids */
+  .line-scheme {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #cbd5e0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #f7fafc;
+    margin: 4px 0;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+  .bench-slots {
+    display: flex;
+    gap: 4px;
+    margin: 6px 0;
+    justify-content: center;
+  }
+  .bench-slot {
+    width: 32px;
+    height: 26px;
+    border: 1.5px solid #4a5568;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8pt;
+    background: #edf2f7;
+    font-weight: bold;
+  }
+  .footer-note {
+    position: absolute;
+    bottom: 8mm;
+    left: 14mm;
+    right: 14mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #718096;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+
+  /* Answer Key Page */
+  .sol-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 8.5pt;
+  }
+  .sol-box {
+    border: 1.5px solid #48bb78;
+    background: #f0fff4;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .sol-title {
+    font-weight: bold;
+    color: #276749;
+    font-size: 9.5pt;
+    border-bottom: 1px solid #9ae6b4;
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+  }
+  .sol-item {
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .sol-item strong {
+    color: #22543d;
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print-bar">
+  <div>
+    <strong>📚 Cuadernillo Imprimible A4: Razonamiento Matemático (Temas 21 y 22)</strong>
+    <span style="font-size: 12px; margin-left: 15px; opacity: 0.9;">Diseñado para sesión de 2 horas con Ejercicios Espejo y Tarea</span>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Imprimir Cuadernillo (A4 / PDF)</button>
+</div>
+
+<!-- ==========================================
+     PÁGINA 1: TEMA 21 - CUATRO OPERACIONES (PARTE 1)
+     ========================================== -->
+<div class="page">
+  <div class="header-card">
+    <div class="title-group">
+      <h1>Razonamiento Matemático</h1>
+      <h2>Balotario Especial de Repaso • Examen Bimestral</h2>
+    </div>
+    <div class="student-info">
+      <div class="info-field"><strong>Estudiante:</strong> <span class="info-line"></span></div>
+      <div class="info-field"><strong>Grado:</strong> <span class="info-line">Primaria</span></div>
+      <div class="info-field"><strong>Fecha:</strong> <span class="info-line"></span></div>
+      <div class="info-field"><strong>Profesor(a):</strong> <span class="info-line"></span></div>
+    </div>
+  </div>
+
+  <div class="topic-banner">
+    <span>📌 TEMA 21: CUATRO OPERACIONES</span>
+    <span class="badge-time">⏱️ Bloque 1 (60 min)</span>
+  </div>
+
+  <!-- Repaso Teórico Rellenable -->
+  <div class="theory-box">
+    <div class="theory-title">🧠 RECORDEMOS Y COMPLETAMOS LAS CUATRO OPERACIONES:</div>
+    <div class="theory-grid">
+      <div class="theory-item">
+        <strong>1. Adición:</strong> En $a + b = c$, «a» y «b» son los <span class="fill-line">&nbsp;</span> y «c» es la <span class="fill-line">&nbsp;</span>.<br>
+        • Prop. Conmutativa: $5 + 8 = 8 +$ <span class="fill-line" style="min-width:30px">&nbsp;</span> $= 13$.<br>
+        • Elemento Neutro: $m + 0 =$ <span class="fill-line" style="min-width:30px">&nbsp;</span>.
+      </div>
+      <div class="theory-item">
+        <strong>2. Sustracción:</strong> En $a - b = c$, donde «a» es el <span class="fill-line">&nbsp;</span>, «b» el <span class="fill-line">&nbsp;</span> y «c» la <span class="fill-line">&nbsp;</span>.<br>
+        • Para que la resta sea posible en $\mathbb{N}$: $a \ge$ <span class="fill-line" style="min-width:30px">&nbsp;</span>.<br>
+        • Comprobación: Minuendo = Sustraendo + <span class="fill-line">&nbsp;</span>.
+      </div>
+      <div class="theory-item">
+        <strong>3. Multiplicación:</strong> En $a \times b = P$, «a» y «b» se llaman <span class="fill-line">&nbsp;</span> y «P» es el <span class="fill-line">&nbsp;</span>.
+      </div>
+      <div class="theory-item">
+        <strong>4. División:</strong> $D \div d \Rightarrow$ $D$: <span class="fill-line" style="min-width:60px">&nbsp;</span>, $d$: divisor, $c$: <span class="fill-line" style="min-width:50px">&nbsp;</span>, $r$: residuo.<br>
+        • Propiedad fundamental: $D = (d \times c) +$ <span class="fill-line" style="min-width:35px">&nbsp;</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pareja 1: Alturas / Distancias -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 1</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        La cima de una montaña se encuentra a <strong>3600 metros</strong> sobre el nivel del mar. Si un alpinista se encuentra a <strong>1750 metros</strong> de altura, ¿qué distancia le falta escalar para llegar a la cima?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 1-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Un avión de rescate debe volar a una altitud de <strong>4800 metros</strong>. Si en este instante se encuentra a <strong>2920 metros</strong> de altitud, ¿cuántos metros le faltan ascender para llegar a la meta?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 2: Comparación directa de pesos -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 2</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Martín pesa <strong>27 kg más</strong> que Sandro. Si Sandro pesa <strong>47 kg</strong>, ¿cuánto pesa Martín?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 2-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Rodrigo pesa <strong>19 kg más</strong> que Renato. Si Renato pesa <strong>54 kg</strong>, ¿cuánto pesa Rodrigo?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 3: Pesos encadenados -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 3</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Palmira pesa <strong>13 kg más</strong> que Sofía, y Sofía pesa <strong>7 kg menos</strong> que Matilde. Si Matilde pesa <strong>63 kg</strong>, ¿cuánto pesa Palmira?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 3-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Daniela tiene <strong>S/. 15 más</strong> que Lucía, y Lucía tiene <strong>S/. 8 menos</strong> que Matías. Si Matías tiene <strong>S/. 42</strong>, ¿cuánto dinero tiene Daniela?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Razonamiento Matemático - Nivel Primaria</span>
+    <span>Página 1</span>
+  </div>
+</div>
+
+
+<!-- ==========================================
+     PÁGINA 2: TEMA 21 - CUATRO OPERACIONES (PARTE 2 + TAREA)
+     ========================================== -->
+<div class="page">
+  <div class="topic-banner">
+    <span>📌 TEMA 21: CUATRO OPERACIONES (Continuación de Clase)</span>
+    <span class="badge-time">Práctica Dirigida</span>
+  </div>
+
+  <!-- Pareja 4: Edades con tiempo futuro -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 4</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Marco tiene <strong>7 años más</strong> que Miluska. Si dentro de <strong>9 años</strong> Miluska tendrá <strong>42 años</strong>, ¿cuál es la edad actual de Marco?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 4-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Fabián tiene <strong>6 años más</strong> que Valeria. Si dentro de <strong>8 años</strong> Valeria tendrá <strong>26 años</strong>, ¿cuál es la edad actual de Fabián?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 5: Tasas y conversión de tiempo -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 5</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Si el corazón de una persona late en promedio <strong>70 veces por minuto</strong>, ¿cuántas veces late en un día completo? <em>(Dato: 1 día = 24 h = 1440 min)</em>.
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 5-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Una máquina empacadora sella <strong>45 bolsas por minuto</strong>. ¿Cuántas bolsas sellará si trabaja de forma continua durante un día completo (24 horas)?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 6: División y Costo Unitario / Equivalencia -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 6</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Si Martín compró <strong>19 equipos de música</strong> iguales por un total de <strong>S/. 6479</strong>, ¿cuánto costó cada equipo?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 6-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Un colegio compró <strong>17 computadoras</strong> idénticas por un costo total de <strong>S/. 5865</strong>. ¿Cuánto costó cada computadora?
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- TAREA DOMICILIARIA TEMA 21 -->
+  <div class="homework-section">
+    <div class="homework-header">
+      <span>🏠 TAREA DOMICILIARIA - TEMA 21 (Para consolidar en casa)</span>
+      <span>⭐ 4 Ejercicios Clave</span>
+    </div>
+    <div class="homework-grid">
+      <div class="homework-item">
+        <div class="hw-num">1. Reparto con el triple (Estilo pág. 89)</div>
+        <div class="hw-text">
+          Se reparte <strong>S/. 824</strong> entre dos personas, de modo que al primero le corresponde el <strong>triple</strong> del segundo. ¿Cuánto recibe el segundo?
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item">
+        <div class="hw-num">2. Ahorro mensual acumulado</div>
+        <div class="hw-text">
+          El papá de Julito depositó durante <strong>3 años y medio</strong> la suma total de <strong>S/. 14 490</strong> en cuotas fijas mensuales. ¿Cuál es esa cantidad fija mensual? <em>(3 años y medio = 42 meses)</em>.
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item">
+        <div class="hw-num">3. Edificio y oficinas por piso</div>
+        <div class="hw-text">
+          Un edificio cuenta con un total de <strong>135 oficinas</strong>. Si en cada piso hay <strong>9 oficinas</strong>, ¿con cuántos pisos cuenta el edificio?
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item">
+        <div class="hw-num">4. Presupuesto combinado (Estilo pág. 88)</div>
+        <div class="hw-text">
+          Un escritorio cuesta <strong>S/. 650</strong>, una silla <strong>S/. 150</strong> y una lámpara <strong>S/. 60</strong>. ¿Cuánto se invierte al comprar <strong>2 escritorios, 3 sillas y 5 lámparas</strong>?
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Razonamiento Matemático - Nivel Primaria</span>
+    <span>Página 2</span>
+  </div>
+</div>
+
+
+<!-- ==========================================
+     PÁGINA 3: TEMA 22 - ORDENAMIENTO LINEAL (PARTE 1)
+     ========================================== -->
+<div class="page">
+  <div class="header-card">
+    <div class="title-group">
+      <h1>Razonamiento Matemático</h1>
+      <h2>Balotario Especial de Repaso • Examen Bimestral</h2>
+    </div>
+    <div class="student-info">
+      <div class="info-field"><strong>Estudiante:</strong> <span class="info-line"></span></div>
+      <div class="info-field"><strong>Tema:</strong> <span class="info-line">22 - Ordenamiento Lineal</span></div>
+      <div class="info-field"><strong>Fecha:</strong> <span class="info-line"></span></div>
+      <div class="info-field"><strong>Docente:</strong> <span class="info-line"></span></div>
+    </div>
+  </div>
+
+  <div class="topic-banner" style="background: linear-gradient(90deg, #d69e2e, #ed8936);">
+    <span>📌 TEMA 22: ORDENAMIENTO LINEAL (HORIZONTAL Y VERTICAL)</span>
+    <span class="badge-time">⏱️ Bloque 2 (60 min)</span>
+  </div>
+
+  <!-- Repaso Teórico Rellenable -->
+  <div class="theory-box" style="border-color: #feebc8;">
+    <div class="theory-title" style="color: #c05621;">🧠 CONCEPTOS CLAVES PARA COMPLETAR:</div>
+    <div class="theory-grid">
+      <div class="theory-item">
+        <strong>1. Ordenamiento Horizontal:</strong> Se representa sobre una recta horizontal.<br>
+        • Extremo Izquierdo = Punto Cardinal: <span class="fill-line" style="min-width:70px">&nbsp;</span> (Oeste).<br>
+        • Extremo Derecho = Punto Cardinal: <span class="fill-line" style="min-width:70px">&nbsp;</span> (Este).<br>
+        • Ejemplos: Carreras de autos, personas en una banca, casas contiguas.
+      </div>
+      <div class="theory-item">
+        <strong>2. Ordenamiento Vertical:</strong> Se representa sobre una recta vertical.<br>
+        • Hacia Arriba = <span class="fill-line" style="min-width:60px">&nbsp;</span> / Más alto / Mayor nota.<br>
+        • Hacia Abajo = <span class="fill-line" style="min-width:60px">&nbsp;</span> / Más bajo / Menor nota.<br>
+        • Ejemplos: Estaturas de personas, pisos de un edificio, edades.
+      </div>
+      <div class="theory-item" style="grid-column: span 2;">
+        <strong>3. Palabras Clave Obligatorias:</strong><br>
+        • «<strong>Adyacente</strong>» significa estar exactamente <span class="fill-line" style="min-width:140px">&nbsp;</span> (sin nadie en medio).<br>
+        • «<strong>Entre</strong>» significa estar en medio de dos elementos indicados.
+      </div>
+    </div>
+  </div>
+
+  <!-- Pareja 1: Estaturas Vertical -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 1</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Juana es más alta que Raúl y Pedro es más alto que Juana.<br>
+        <strong>¿Cuál es el orden de MAYOR a MENOR según su estatura?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line" style="width:130px"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 1-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Rosario es más alta que Lucero y Milagros es más alta que Rosario.<br>
+        <strong>¿Cuál es el orden de MENOR a MAYOR según su estatura?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line" style="width:130px"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 2: Edades Encadenadas -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 2</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Pedro es mayor que Luis. Anselmo es menor que Antonio. Zamir es menor que Anselmo. Luis es mayor que Antonio.<br>
+        <strong>¿Quién es el menor de todos?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 2-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Mateo es mayor que Nicolás. Daniel es menor que Carlos. Kevin es menor que Daniel. Nicolás es mayor que Carlos.<br>
+        <strong>¿Quién es el menor de todos?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 3: Banca de 5 personas con extremos -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 3</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        En una banca se sientan cinco personas: Raúl, Víctor, Ramiro, Daniel y José.<br>
+        • Raúl y Daniel se sientan a los <strong>extremos</strong>.<br>
+        • Ramiro está <strong>entre</strong> Víctor y José.<br>
+        • Víctor está junto y a la <strong>izquierda de Daniel</strong>.<br>
+        <strong>¿Quién está junto y a la derecha de Raúl?</strong>
+      </div>
+      <div class="resolution-box">
+        <div class="line-scheme">
+          <span>Izquierda (Oeste)</span>
+          <div class="bench-slots">
+            <div class="bench-slot">1</div><div class="bench-slot">2</div><div class="bench-slot">3</div><div class="bench-slot">4</div><div class="bench-slot">5</div>
+          </div>
+          <span>Derecha (Este)</span>
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 3-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        En una banca se sientan cinco amigos: Andrés, Carlos, Boris, David y Esteban.<br>
+        • Andrés y Esteban se sientan en los <strong>extremos</strong>.<br>
+        • Boris está sentado <strong>entre</strong> Carlos y David.<br>
+        • Carlos está junto y a la <strong>izquierda de Esteban</strong>.<br>
+        <strong>¿Quién está junto y a la derecha de Andrés?</strong>
+      </div>
+      <div class="resolution-box">
+        <div class="line-scheme">
+          <span>Izquierda (Oeste)</span>
+          <div class="bench-slots">
+            <div class="bench-slot">1</div><div class="bench-slot">2</div><div class="bench-slot">3</div><div class="bench-slot">4</div><div class="bench-slot">5</div>
+          </div>
+          <span>Derecha (Este)</span>
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Razonamiento Matemático - Nivel Primaria</span>
+    <span>Página 3</span>
+  </div>
+</div>
+
+
+<!-- ==========================================
+     PÁGINA 4: TEMA 22 - ORDENAMIENTO LINEAL (PARTE 2 + TAREA)
+     ========================================== -->
+<div class="page">
+  <div class="topic-banner" style="background: linear-gradient(90deg, #d69e2e, #ed8936);">
+    <span>📌 TEMA 22: ORDENAMIENTO LINEAL (Continuación de Clase)</span>
+    <span class="badge-time">Práctica Dirigida</span>
+  </div>
+
+  <!-- Pareja 4: Carrera de autos (orden de llegada) -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 4</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Al finalizar una carrera automovilística se registró:<br>
+        • Auto A llegó antes que B y después que C.<br>
+        • C llegó después que D y ésta después que E.<br>
+        • F llegó después de B.<br>
+        <strong>¿Quién llegó primero y quién en último lugar?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">1°: <span class="answer-line" style="width:40px"></span> | Último: <span class="answer-line" style="width:40px"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 4-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        En una competencia de ciclismo escolar:<br>
+        • Mauro llegó antes que Nico y después que Omar.<br>
+        • Omar llegó después que Pepe y éste después que Quique.<br>
+        • Rodrigo llegó después de Nico.<br>
+        <strong>¿Quién ganó la carrera (1° lugar)?</strong>
+      </div>
+      <div class="resolution-box">
+        <span class="res-placeholder">Resolución / Operaciones:</span>
+      </div>
+      <div class="answer-bar">Ganó: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 5: Cantidad de ordenamientos posibles (Cine) -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 5</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Cuatro amigos van al cine y se sientan en una sola fila:<br>
+        • Carmen y Gabriela <strong>no</strong> se sientan al lado de Juana.<br>
+        • Carmen se sienta <strong>adyacente</strong> a Adela y Gabriela.<br>
+        <strong>¿Cuántos ordenamientos son posibles? Escríbelos.</strong>
+      </div>
+      <div class="resolution-box">
+        <div style="font-size:7.5pt; color:#4a5568;">
+          Caso 1: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ]<br>Caso 2: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ]
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line" style="width:90px"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 5-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Cuatro hermanos se sientan en una fila de 4 sillas en el teatro:<br>
+        • Beto y Diego <strong>no</strong> se sientan al lado de Alberto.<br>
+        • Beto se sienta <strong>adyacente</strong> a Carlos y Diego.<br>
+        <strong>¿Cuántos ordenamientos son posibles? Escríbelos.</strong>
+      </div>
+      <div class="resolution-box">
+        <div style="font-size:7.5pt; color:#4a5568;">
+          Caso 1: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ]<br>Caso 2: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ]
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line" style="width:90px"></span></div>
+    </div>
+  </div>
+
+  <!-- Pareja 6: Cine con 5 asientos y posición desde la derecha -->
+  <div class="pair-container">
+    <div class="exercise-card model">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 6</span>
+        <span class="badge-model">👨‍🏫 Ejercicio Modelo</span>
+      </div>
+      <div class="ex-body">
+        Cinco amigos ocupan una fila de 5 asientos en el cine:<br>
+        • Alondra está en el <strong>extremo izquierdo</strong>.<br>
+        • Paolo está al lado de Andrea y Sebastián.<br>
+        • Matías está a la derecha de Sebastián, quien está junto a Alondra.<br>
+        <strong>¿Quién ocupa la 4ta posición desde la derecha?</strong>
+      </div>
+      <div class="resolution-box">
+        <div class="line-scheme">
+          <span>Izquierda: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] :Derecha</span>
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+
+    <div class="exercise-card mirror">
+      <div class="card-header">
+        <span class="ex-number">Ejercicio 6-M</span>
+        <span class="badge-mirror">👯‍♂️ Ejercicio Espejo</span>
+      </div>
+      <div class="ex-body">
+        Cinco amigas ocupan una fila de 5 asientos en el teatro:<br>
+        • Brenda está en el <strong>extremo izquierdo</strong>.<br>
+        • Fiorella está al lado de Claudia y Gina.<br>
+        • Jimena está a la derecha de Gina, quien está sentada junto a Brenda.<br>
+        <strong>¿Quién está sentada en el centro de la fila?</strong>
+      </div>
+      <div class="resolution-box">
+        <div class="line-scheme">
+          <span>Izquierda: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] :Derecha</span>
+        </div>
+      </div>
+      <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+    </div>
+  </div>
+
+  <!-- TAREA DOMICILIARIA TEMA 22 -->
+  <div class="homework-section" style="border-color: #dd6b20; background: #fffaf0;">
+    <div class="homework-header" style="background: #dd6b20;">
+      <span>🏠 TAREA DOMICILIARIA - TEMA 22 (Para consolidar en casa)</span>
+      <span>⭐ 4 Ejercicios Clave</span>
+    </div>
+    <div class="homework-grid">
+      <div class="homework-item" style="border-color: #fbd38d;">
+        <div class="hw-num" style="color: #c05621;">1. Estaturas con medidas en cm (Estilo pág. 94)</div>
+        <div class="hw-text">
+          Pablo es <strong>1 cm más alto</strong> que Mario; Mario es <strong>2 cm más alto</strong> que Aldo; Bruno es <strong>1 cm menor</strong> que Mario y Pablo es <strong>2 cm menor</strong> que Jorge. <strong>¿Quién es el más alto de todos?</strong>
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item" style="border-color: #fbd38d;">
+        <div class="hw-num" style="color: #c05621;">2. Comparación de habitantes de ciudades</div>
+        <div class="hw-text">
+          Ica tiene más habitantes que Chincha. Chincha tiene menos habitantes que Huancayo pero más que Tumbes. Si Ica tiene más habitantes que Huancayo, <strong>¿quién tiene más habitantes de todas?</strong>
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item" style="border-color: #fbd38d;">
+        <div class="hw-num" style="color: #c05621;">3. Edificio de 4 pisos (Vertical clásico)</div>
+        <div class="hw-text">
+          En un edificio de 4 pisos viven las familias: López, Gómez, Silva y Castro. Los López viven arriba de los Silva. Los Gómez viven en el piso 4. Los Castro viven abajo de los Silva. <strong>¿Quién vive en el 2° piso?</strong>
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+
+      <div class="homework-item" style="border-color: #fbd38d;">
+        <div class="hw-num" style="color: #c05621;">4. Fila con extremos y término medio</div>
+        <div class="hw-text">
+          Bruno, Saúl, Nino, Sandro y Mario están sentados en fila. Saúl está en un extremo y Nino en el otro extremo. Sandro está al lado de Saúl y Bruno al lado de Nino. <strong>¿Quién está sentado exactamente al medio?</strong>
+        </div>
+        <div class="hw-res">Resolución:</div>
+        <div class="answer-bar">Rpta: <span class="answer-line"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Razonamiento Matemático - Nivel Primaria</span>
+    <span>Página 4</span>
+  </div>
+</div>
+
+
+<!-- ==========================================
+     PÁGINA 5: SOLUCIONARIO COMPLETO (GUÍA DEL PAPITO / DOCENTE)
+     ========================================== -->
+<div class="page">
+  <div class="header-card" style="border-color: #38a169; background: #f0fff4;">
+    <div class="title-group">
+      <h1 style="color: #276749;">Guía del Docente y Solucionario</h1>
+      <h2>Claves de Corrección Inmediata para la Sesión de 2 Horas</h2>
+    </div>
+    <div style="font-size: 9pt; color: #2f855a; text-align: right;">
+      <strong>Uso exclusivo:</strong> Papito / Tutor / Docente<br>
+      Revisa y califica al instante
+    </div>
+  </div>
+
+  <div class="sol-grid">
+    <!-- Solucionario Tema 21 -->
+    <div class="sol-box">
+      <div class="sol-title">📌 CLAVES TEMA 21: CUATRO OPERACIONES</div>
+      
+      <div class="sol-item">
+        <strong>Teoría para completar:</strong><br>
+        1. sumandos / suma | 5 | m<br>
+        2. minuendo / sustraendo / diferencia | b | Diferencia<br>
+        3. factores / producto<br>
+        4. Dividendo / cociente / residuo ($r$)
+      </div>
+
+      <div class="sol-item">
+        <strong>Ejercicios de Clase (Modelo y Espejo):</strong><br>
+        • <strong>Ej. 1:</strong> $3600 - 1750 =$ <strong>1850 m</strong><br>
+        • <strong>Ej. 1-M:</strong> $4800 - 2920 =$ <strong>1880 m</strong><br>
+        • <strong>Ej. 2:</strong> $47 + 27 =$ <strong>74 kg</strong><br>
+        • <strong>Ej. 2-M:</strong> $54 + 19 =$ <strong>73 kg</strong><br>
+        • <strong>Ej. 3:</strong> Sofía: $63 - 7 = 56$ kg; Palmira: $56 + 13 =$ <strong>69 kg</strong><br>
+        • <strong>Ej. 3-M:</strong> Lucía: $42 - 8 = 34$; Daniela: $34 + 15 =$ <strong>S/. 49</strong><br>
+        • <strong>Ej. 4:</strong> Miluska hoy: $42 - 9 = 33$; Marco: $33 + 7 =$ <strong>40 años</strong><br>
+        • <strong>Ej. 4-M:</strong> Valeria hoy: $26 - 8 = 18$; Fabián: $18 + 6 =$ <strong>24 años</strong><br>
+        • <strong>Ej. 5:</strong> $1\text{ día} = 1440\text{ min} \Rightarrow 70 \times 1440 =$ <strong>100 800 latidos</strong><br>
+        • <strong>Ej. 5-M:</strong> $45 \times 1440 =$ <strong>64 800 bolsas</strong><br>
+        • <strong>Ej. 6:</strong> $6479 \div 19 =$ <strong>S/. 341</strong><br>
+        • <strong>Ej. 6-M:</strong> $5865 \div 17 =$ <strong>S/. 345</strong>
+      </div>
+
+      <div class="sol-item">
+        <strong>Tarea Domiciliaria Tema 21:</strong><br>
+        • <strong>1:</strong> $x + 3x = 824 \Rightarrow 4x = 824 \Rightarrow x =$ <strong>S/. 206</strong><br>
+        • <strong>2:</strong> $3.5\text{ años} = 42\text{ meses} \Rightarrow 14490 \div 42 =$ <strong>S/. 345 por mes</strong><br>
+        • <strong>3:</strong> $135 \div 9 =$ <strong>15 pisos</strong><br>
+        • <strong>4:</strong> $(2 \times 650) + (3 \times 150) + (5 \times 60) = 1300 + 450 + 300 =$ <strong>S/. 2050</strong>
+      </div>
+    </div>
+
+    <!-- Solucionario Tema 22 -->
+    <div class="sol-box" style="border-color: #dd6b20; background: #fffaf0;">
+      <div class="sol-title" style="color: #c05621; border-color: #fbd38d;">📌 CLAVES TEMA 22: ORDENAMIENTO LINEAL</div>
+      
+      <div class="sol-item">
+        <strong>Teoría para completar:</strong><br>
+        1. Horizontal: Oeste / Este<br>
+        2. Vertical: Arriba (Mayor) / Abajo (Menor)<br>
+        3. Adyacente: «junto a...» (pegado/al costado directo)
+      </div>
+
+      <div class="sol-item">
+        <strong>Ejercicios de Clase (Modelo y Espejo):</strong><br>
+        • <strong>Ej. 1:</strong> Pedro &gt; Juana &gt; Raúl<br>
+        • <strong>Ej. 1-M:</strong> Menor a mayor: Lucero &lt; Rosario &lt; Milagros<br>
+        • <strong>Ej. 2:</strong> Pedro &gt; Luis &gt; Antonio &gt; Anselmo &gt; Zamir $\Rightarrow$ Menor: <strong>Zamir</strong><br>
+        • <strong>Ej. 2-M:</strong> Mateo &gt; Nicolás &gt; Carlos &gt; Daniel &gt; Kevin $\Rightarrow$ Menor: <strong>Kevin</strong><br>
+        • <strong>Ej. 3:</strong> Orden: Raúl - José - Ramiro - Víctor - Daniel $\Rightarrow$ Junto a derecha de Raúl: <strong>José</strong><br>
+        • <strong>Ej. 3-M:</strong> Orden: Andrés - David - Boris - Carlos - Esteban $\Rightarrow$ Junto a derecha de Andrés: <strong>David</strong><br>
+        • <strong>Ej. 4:</strong> Orden: E - D - C - A - B - F $\Rightarrow$ 1° lugar: <strong>E</strong>, Último lugar: <strong>F</strong><br>
+        • <strong>Ej. 4-M:</strong> Orden: Quique - Pepe - Omar - Mauro - Nico - Rodrigo $\Rightarrow$ Ganó: <strong>Quique</strong><br>
+        • <strong>Ej. 5:</strong> <strong>2 ordenamientos</strong> (Juana-Adela-Carmen-Gabriela ó Gabriela-Carmen-Adela-Juana)<br>
+        • <strong>Ej. 5-M:</strong> <strong>2 ordenamientos</strong> (Alberto-Carlos-Beto-Diego ó Diego-Beto-Carlos-Alberto)<br>
+        • <strong>Ej. 6:</strong> Fila: Alondra - Sebastián - Paolo - Andrea - Matías $\Rightarrow$ 4ta posición desde la derecha: <strong>Sebastián</strong><br>
+        • <strong>Ej. 6-M:</strong> Fila: Brenda - Gina - Fiorella - Claudia - Jimena $\Rightarrow$ En el centro: <strong>Fiorella</strong>
+      </div>
+
+      <div class="sol-item">
+        <strong>Tarea Domiciliaria Tema 22:</strong><br>
+        • <strong>1:</strong> Jorge &gt; Pablo &gt; Mario &gt; Bruno / Aldo $\Rightarrow$ El más alto: <strong>Jorge</strong><br>
+        • <strong>2:</strong> Ica &gt; Huancayo &gt; Chincha &gt; Tumbes $\Rightarrow$ Más habitantes: <strong>Ica</strong><br>
+        • <strong>3:</strong> 4°: Gómez, 3°: López, 2°: Silva, 1°: Castro $\Rightarrow$ 2° piso: <strong>Familia Silva</strong><br>
+        • <strong>4:</strong> Saúl - Sandro - <strong>Mario</strong> - Bruno - Nino $\Rightarrow$ Al medio: <strong>Mario</strong>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px; background: #ebf8ff; border: 1.5px solid #bee3f8; border-radius: 6px; padding: 8px 12px; font-size: 8.5pt;">
+    <strong>💡 Recomendación Pedagógica para los Papitos en las 2 Horas:</strong>
+    <ul style="margin: 4px 0 0 16px; padding: 0;">
+      <li><strong>00:00 - 00:55 (Tema 21):</strong> Realizar el repaso oral de la teoría completando los espacios vacíos (5 min). Resolver el Ejercicio Modelo en conjunto y dejar que el niño resuelva de inmediato su Ejercicio Espejo (35 min). Explicar y asignar la tarea (15 min).</li>
+      <li><strong>00:55 - 01:05 (Pausa activa):</strong> 10 minutos de descanso / refrigerio ligero / agua.</li>
+      <li><strong>01:05 - 02:00 (Tema 22):</strong> Dibujar siempre rectas de apoyo (horizontal o vertical). Marcar claramente Izquierda (Oeste) y Derecha (Este). Resolver cada Ejercicio Modelo y comprobar con el Ejercicio Espejo.</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    <span>Razonamiento Matemático - Nivel Primaria</span>
+    <span>Página 5 (Solucionario Docente)</span>
+  </div>
+</div>
+
+</body>
+</html>
