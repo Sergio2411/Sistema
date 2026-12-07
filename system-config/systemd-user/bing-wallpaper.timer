@@ -1,0 +1,10 @@
+[Unit]
+Description=Temporizador diario para fondo de Bing a las 6:00 AM
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+Unit=bing-wallpaper.service
+
+[Install]
+WantedBy=timers.target

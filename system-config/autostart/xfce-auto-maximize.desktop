@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=XFCE Auto Maximize
+Comment=Maximiza ventanas automáticamente y permite moverlas entre monitores al arrastrar en XFCE X11
+Exec=/home/sergio/.local/bin/xfce-auto-maximize
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

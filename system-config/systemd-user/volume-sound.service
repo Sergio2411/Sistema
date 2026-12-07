@@ -1,0 +1,13 @@
+[Unit]
+Description=Volume Change Sound Feedback (Rust)
+After=pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=/home/sergio/.local/bin/volume-sound
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

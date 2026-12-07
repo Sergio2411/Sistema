@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wacom Hotplug Watcher
+Comment=Mapea tableta Wacom a DP-1 al inicio y al reconectar por USB
+Exec=/home/sergio/.local/bin/wacom-hotplug-watcher.sh
+Terminal=false
+Hidden=false
+X-XFCE-Autostart-Override=true

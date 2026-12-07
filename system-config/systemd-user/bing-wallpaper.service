@@ -1,0 +1,12 @@
+[Unit]
+Description=Fondo de pantalla diario de Bing
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment="DISPLAY=:0"
+ExecStart=/home/sergio/.local/bin/bing-wallpaper.py
+
+[Install]
+WantedBy=default.target

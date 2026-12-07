@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bing Wallpaper Diaria
+Comment=Actualiza el fondo de escritorio con la imagen diaria de Bing
+Exec=/home/sergio/.local/bin/bing-wallpaper.py
+Icon=preferences-desktop-wallpaper
+Terminal=false
+StartupNotify=false
+Categories=Utility;

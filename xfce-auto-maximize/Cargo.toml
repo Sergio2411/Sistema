@@ -1,0 +1,15 @@
+[package]
+name = "xfce-auto-maximize"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+x11rb = { version = "0.14", features = ["randr", "extra-traits"] }
+
+[[bin]]
+name = "xfce-auto-maximize"
+path = "src/main.rs"
+
+[[bin]]
+name = "move-to-other-monitor"
+path = "src/bin/move_to_other_monitor.rs"

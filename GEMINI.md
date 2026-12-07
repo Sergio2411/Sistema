@@ -7,14 +7,16 @@ XFCE X11 con dos monitores (DP-1 1360×768 + eDP-1 1366×768).
 
 ```
 Sistema/
+├── bing-wallpaper/          # Rust — fondo diario de Bing
 ├── focus-or-launch/         # Rust — foca o lanza aplicaciones (XFCE X11)
 ├── open-interactive-term/   # Rust — abre terminales interactivas
+├── scripts/                 # Scripts Bash auxiliares (red, Wacom, portapapeles)
+├── system-config/           # Respaldo de configs OS, kernel, X11, systemd y XFCE
+├── toggle-backlight/        # C — alterna LED Scroll Lock / backlight (XKB)
 ├── volume-sound/            # Rust — retroalimentación sonora al cambiar volumen
-└── (scripts de sistema y configuración)
+├── wacom-watcher/           # Rust — auto-mapeo USB de tableta Wacom a DP-1
+└── xfce-auto-maximize/      # Rust — auto-maximizado XFCE y move-to-other-monitor
 ```
-
-El proyecto hermano `../xfce-auto-maximize/` contiene el maximizador automático
-para XFCE X11.
 
 ## Convenciones
 

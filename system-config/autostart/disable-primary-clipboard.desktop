@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Disable Primary Clipboard
+Comment=Disable middle-click paste for Windows-like behavior
+Exec=/home/sergio/.local/bin/disable-primary-clipboard.sh
+Hidden=true
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
